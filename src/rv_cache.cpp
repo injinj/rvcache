@@ -34,6 +34,18 @@ using namespace sassrv;
 using namespace omm;
 using namespace rvcache;
 
+#if defined( _MSC_VER ) || defined( __MINGW32__ )
+static char * strndup( const char *s, size_t n ) {
+  size_t len = ::strnlen( s, n );   /* copy stops at NUL or n */
+  char  *p = (char *) ::malloc( len + 1 );
+  if ( p != NULL ) {
+    ::memcpy( p, s, len );
+    p[ len ] = '\0';
+  }
+  return p;
+}
+#endif
+
 /* parse SASS header fields out of a raimd message */
 static bool
 parse_sass( MDMsg *m,  uint16_t &msg_type,  uint32_t &seqno,  bool &has_type,
